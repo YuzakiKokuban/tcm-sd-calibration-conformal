@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "synthetic_seed": 17,
+  "synthetic_count": 1000,
+  "alpha": 0.1,
+  "bootstrap_seed": 2026,
+  "bootstrap_repetitions": 2000,
+  "regularization": [0.1, 1.0, 10.0]
+}

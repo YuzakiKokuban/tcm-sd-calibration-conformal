@@ -1,0 +1,39 @@
+{
+  "purpose": "Homologous scaling 9B: direct full-data pure TCM-SD Qwen3.5-9B training with chief complaint, history and detection; no sequence truncation",
+  "training_loss": "cross_entropy",
+  "runtime_profile": "fla-auto8",
+  "model_path": "models/Qwen3.5-9B",
+  "n_classes": 148,
+  "seed": 42,
+  "max_sequence_length": 3072,
+  "epochs": 3,
+  "gradient_accumulation_steps": 8,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lr_lora": 0.0001,
+  "lr_head": 0.0005,
+  "warmup_steps": 200,
+  "patience": 2,
+  "min_delta": 0.0001,
+  "checkpoint_every_steps": 10,
+  "keep_checkpoints": 3,
+  "role_limits": {
+    "train": 34526,
+    "validation": 5914,
+    "calibration_temperature": 2852,
+    "calibration_conformal": 2865
+  },
+  "data": {
+    "split_plan": "data/private/tcm-sd/72a89518392ec28f5dc1c8ed252a6c127ca2145b/development_split.jsonl",
+    "split_plan_sha256": "908a85a8677a00ed0a28f9b4618896f08e5fbd58b482ff3e7e10cd58b40814a4",
+    "archive_sha256": "154967d4f44852ae3acc48dfc556da8ce7215aa17d1a6821764f0db61bc4c81a"
+  },
+  "conformal_alpha": 0.1,
+  "tensorboard_root": "monitoring/tensorboard",
+  "tensorboard_url": "http://127.0.0.1:6006/",
+  "input_fields": [
+    "chief_complaint",
+    "description",
+    "detection"
+  ]
+}

@@ -1,0 +1,7 @@
+unsloth==2026.11.13
+unsloth-zoo==2026.11.13
+torch==2.11.0+cu128
+transformers==5.17.0
+triton-windows>=3.6,<3.7
+peft>=0.18
+bitsandbytes>=0.48.1

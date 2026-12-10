@@ -1,0 +1,61 @@
+{
+  "purpose": "Bounded local LoRA pilot; not a completed or preregistered formal experiment",
+  "status": "ready_for_exploratory_training",
+  "enabled": true,
+  "model": {
+    "model_id": "Qwen/Qwen3.5-4B",
+    "checkpoint_path": "models/Qwen3.5-4B",
+    "local_files_only": true,
+    "trust_remote_code": false,
+    "dtype": "bfloat16",
+    "quantization": "bitsandbytes_nf4_double_quant"
+  },
+  "data": {
+    "source_revision": "72a89518392ec28f5dc1c8ed252a6c127ca2145b",
+    "split_plan": "data/private/tcm-sd/72a89518392ec28f5dc1c8ed252a6c127ca2145b/development_split.jsonl",
+    "split_plan_sha256": "908a85a8677a00ed0a28f9b4618896f08e5fbd58b482ff3e7e10cd58b40814a4",
+    "train_role": "train",
+    "validation_role": "validation",
+    "excluded_roles": [
+      "calibration_temperature",
+      "calibration_conformal",
+      "quarantined",
+      "test_blind"
+    ],
+    "label_semantics": "single_reference",
+    "archive_sha256": "154967d4f44852ae3acc48dfc556da8ce7215aa17d1a6821764f0db61bc4c81a",
+    "input_protocol": "chief_complaint + description, no gold-label-derived input, no four-diagnosis parsing; exploratory only"
+  },
+  "pilot_parameters": {
+    "seed": 42,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 2,
+    "max_sequence_length": 256,
+    "max_optimizer_steps": 10,
+    "max_wall_seconds": 1800,
+    "learning_rate": 0.0001,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "gradient_checkpointing": true,
+    "train_vision_modules": false,
+    "minimum_available_system_ram_mib": 1024
+  },
+  "privacy": {
+    "offline_only": true,
+    "external_reporting": false,
+    "log_clinical_text": false,
+    "log_sample_identifiers": false,
+    "artifacts_require_private_directory": true
+  },
+  "success_criteria": [
+    "finite_loss_and_nonzero_finite_adapter_gradients",
+    "optimizer_changes_adapter_parameters",
+    "adapter_can_be_saved_and_reloaded",
+    "aggregate_resource_and_loss_metrics_recorded"
+  ]
+}

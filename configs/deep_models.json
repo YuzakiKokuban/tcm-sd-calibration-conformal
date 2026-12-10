@@ -1,0 +1,5 @@
+{
+  "bert": {"enabled": false, "local_files_only": true, "checkpoint_path": null, "output": "single_reference_class_logits"},
+  "qwen_lora": {"enabled": false, "local_files_only": true, "checkpoint_path": null, "output": "single_reference_class_logits", "lora": {"rank": null, "target_modules": null}},
+  "generative_ranking": {"enabled": false, "local_files_only": true, "checkpoint_path": null, "output": "class_ranking_or_explicit_failure"}
+}

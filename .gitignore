@@ -1,0 +1,56 @@
+# Raw clinical data & private splits (NEVER commit)
+data/
+*.jsonl
+*test.json
+*train.json
+*dev.json
+*test_no_answer.json
+
+# Remote SSH / tunnel credentials & local-only ops files (NEVER commit)
+PC-PowerShell-Access/
+00_REMOTE_SHELL_QUICKSTART.md
+docs/REMOTE_SHELL_HANDOFF.md
+docs/superpowers/
+打开训练监控.cmd
+TCM-SD-Lab-PLAN-LOCAL.md
+run_summaries_snapshot_*.json
+reports/input_field_audit.md
+*.pem
+*.key
+*.ppk
+.env
+
+# Manuscripts, advisor briefs & submission bundles (kept local)
+reports/word/
+reports/pdf/
+reports/ijmi_submission/
+reports/figures_cn/
+reports/MANUSCRIPT_FINAL_*.md
+reports/MANUSCRIPT_DRAFT_*.md
+reports/ADVISOR_PITCH_BRIEF_CN.md
+*.docx
+*.pdf
+
+# Model weights & binaries
+models/
+checkpoints/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.pkl
+*.joblib
+*.npz
+
+# Python & IDE caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.vscode/
+.idea/
+*.egg-info/
+dist/
+build/

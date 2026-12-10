@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "locked_utc": "2026-12-10T03:33:48.814331+00:00",
+  "official_test_read": false,
+  "frozen_data": {
+    "archive_sha256": "154967d4f44852ae3acc48dfc556da8ce7215aa17d1a6821764f0db61bc4c81a",
+    "split_plan_sha256": "908a85a8677a00ed0a28f9b4618896f08e5fbd58b482ff3e7e10cd58b40814a4",
+    "test_no_answer_sha256": "57d470388eeec7c3d61b0eed943ce4b76d49d25ec4066274630d59748d63914e"
+  },
+  "models": {
+    "tfidf_linearsvc": {
+      "run_dir": "tfidf-20261208T174135.246281Z",
+      "input_fields": [
+        "chief_complaint",
+        "description",
+        "detection"
+      ],
+      "models_joblib_sha256": "ee0ecd7a43fc3fa3ee6e457f1301725be46609e3da9bcdd6f24af003c9c01270",
+      "postprocessors_sha256": "3d6175d5e8e8b99b6d06f0c88fb68525cfc97f8785a5603d2451b76ffbfdbcb9",
+      "artifacts_sha256_file": "eb36b2c8a48dfff1a4c58be6ca21f6a04a60749291fdefb75a54f513dcb260f6"
+    },
+    "tfidf_sgd_logistic": {
+      "run_dir": "tfidf-20261208T174135.246281Z",
+      "input_fields": [
+        "chief_complaint",
+        "description",
+        "detection"
+      ],
+      "models_joblib_sha256": "ee0ecd7a43fc3fa3ee6e457f1301725be46609e3da9bcdd6f24af003c9c01270",
+      "postprocessors_sha256": "5ef49b5dffe5b6ab5d7ca2de34e138439c8f558ecf49477d6aa9e5bf73c53912",
+      "artifacts_sha256_file": "eb36b2c8a48dfff1a4c58be6ca21f6a04a60749291fdefb75a54f513dcb260f6"
+    },
+    "tfidf_cc_desc_linearsvc": {
+      "run_dir": "tfidf-20261206T035803.863226Z",
+      "input_fields": [
+        "chief_complaint",
+        "description"
+      ],
+      "models_joblib_sha256": "90659a60791dcd35d22d2ce3a6442badfc9a54585117f25233972f18575a0f36",
+      "postprocessors_sha256": "e5dace8101364a90e7a5067eddd60e507dd75ea1902e8be8daf5edf0f1391eef",
+      "artifacts_sha256_file": "0afd2cfca9e9de7b807204b83ef66d9d19daaa2f40b2e0b03da2243335878c1d"
+    },
+    "tfidf_cc_desc_sgd_logistic": {
+      "run_dir": "tfidf-20261206T035803.863226Z",
+      "input_fields": [
+        "chief_complaint",
+        "description"
+      ],
+      "models_joblib_sha256": "90659a60791dcd35d22d2ce3a6442badfc9a54585117f25233972f18575a0f36",
+      "postprocessors_sha256": "5ecabfec7a0df4b1e4a0a4691ef11ca58ac2a5148dae43d27b130624e37f1a63",
+      "artifacts_sha256_file": "0afd2cfca9e9de7b807204b83ef66d9d19daaa2f40b2e0b03da2243335878c1d"
+    },
+    "roberta_100m_chunked": {
+      "run_dir": "roberta-wwm-ext-chunked-detection-20261209",
+      "family": "encoder",
+      "input_fields": [
+        "chief_complaint",
+        "description",
+        "detection"
+      ],
+      "bundle_sha256_file": "cd45cbf44302018e99bfb39ee2dab226b51294e2e1f3fd0524a1f9b4c6ef4a4c",
+      "postprocessors_sha256": "b0d9996ea92f52cf5003ee254a1c8e2cfb8a9a9efed073a65e407f1fc96e5766",
+      "inference_config_sha256": "6175fb8825cab23391cf9bc5a9ffdcd54af2bfacf9575a7012bc00526bffae04",
+      "has_calibration_predictions": true
+    },
+    "qwen35_08b": {
+      "run_dir": "qwen35-08b-detection3072-20261209",
+      "family": "qwen",
+      "input_fields": [
+        "chief_complaint",
+        "description",
+        "detection"
+      ],
+      "bundle_sha256_file": "13146d05d429508984069b370c10df436a707711ce5f4bd1bbe4d95830c2688f",
+      "postprocessors_sha256": "f2c845ff8648720d82531b8de45f8ea575dfffa3d8ac66e760f7bcb0864d1217",
+      "inference_config_sha256": "930f3f417629f2499169ce5078c7f5e60bc5d0dfd39e35eb376041ac64e23222",
+      "has_calibration_predictions": true
+    },
+    "qwen35_2b": {
+      "run_dir": "qwen35-2b-detection3072-20261209",
+      "family": "qwen",
+      "input_fields": [
+        "chief_complaint",
+        "description",
+        "detection"
+      ],
+      "bundle_sha256_file": "62a82fa767bb1fa131c4942a61cc3dcd2cc5e3b6bf085a4c43ea252e95403a01",
+      "postprocessors_sha256": "f21e6b49a58b67a2fb96bf1b54b832d103583f061bcab0316b18af537db842ea",
+      "inference_config_sha256": "9388b31a285db2c50507474742dc04e0194d295d8751dc7ab5c8b40e57adb9d2",
+      "has_calibration_predictions": true
+    },
+    "qwen35_4b": {
+      "run_dir": "qwen35-4b-detection3072-20261207T014144.566882Z",
+      "family": "qwen",
+      "input_fields": [
+        "chief_complaint",
+        "description",
+        "detection"
+      ],
+      "bundle_sha256_file": "0ef1d86e46efbd78f48a17e74f3da339fb508457164bdb98a61c7562f79573fe",
+      "postprocessors_sha256": "dca763584514c547b12c1fa55a761092d8046ad47d05bf128336ad48f4e3dcbb",
+      "inference_config_sha256": "490098490b99288fb2437f993beae6ae6f09f9a1cc59a904256f4b412b954652",
+      "has_calibration_predictions": true
+    },
+    "qwen35_9b": {
+      "run_dir": "qwen35-9b-auto8-detection3072-20261209",
+      "family": "qwen",
+      "input_fields": [
+        "chief_complaint",
+        "description",
+        "detection"
+      ],
+      "bundle_sha256_file": "9b49644d1e712180e89d1872964fb3c615907ec965f69437c4f9712bf23d6f44",
+      "postprocessors_sha256": "a5a0a92f0e49bb0324ae9677e42f87bce58a3c1a9e6574bdd3a538abc18d1ea6",
+      "inference_config_sha256": "322b54f55eda2ca75b68ce7deaf42a5fb03e224152613c8d8b236c28fa8d21ff",
+      "has_calibration_predictions": true
+    },
+    "qwen35_4b_512_cc_desc": {
+      "run_dir": "qwen35-4b-full-20261204",
+      "family": "qwen",
+      "input_fields": [
+        "chief_complaint",
+        "description"
+      ],
+      "bundle_sha256_file": "3e929822e0ed01896f676b718dfa2313659ccd129631929eb8b484b9ad84db16",
+      "postprocessors_sha256": "d62e2bb7c9041a42c3e99f00c419a65adc11107bd9d66eb16623c46562d8918c",
+      "inference_config_sha256": "09b768f0ed4f09d42f44f051b2513c9273069695adf9d0b37a42f226ae7e89ff",
+      "has_calibration_predictions": false
+    }
+  }
+}

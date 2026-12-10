@@ -1,0 +1,22 @@
+{
+  "purpose": "Frozen-role traditional baselines and paired development error analysis; no official Test",
+  "seed": 42,
+  "regularization": [0.1, 1.0, 10.0],
+  "sgd_alpha": [0.000001, 0.00001, 0.0001, 0.001],
+  "role_limits": {
+    "train": 34526,
+    "validation": 5914,
+    "calibration_temperature": 2852,
+    "calibration_conformal": 2865
+  },
+  "data": {
+    "split_plan": "data/private/tcm-sd/72a89518392ec28f5dc1c8ed252a6c127ca2145b/development_split.jsonl",
+    "split_plan_sha256": "908a85a8677a00ed0a28f9b4618896f08e5fbd58b482ff3e7e10cd58b40814a4",
+    "archive_sha256": "154967d4f44852ae3acc48dfc556da8ce7215aa17d1a6821764f0db61bc4c81a"
+  },
+  "reference_run": "data/private/full-runs/qwen35-4b-full-20261204",
+  "conformal_alpha": 0.1,
+  "frequency_bins": [20, 100, 500],
+  "bootstrap_repetitions": 2000,
+  "bootstrap_seed": 2026
+}
