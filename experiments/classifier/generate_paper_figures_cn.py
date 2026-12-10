@@ -94,7 +94,7 @@ def make_fig1(test_data):
     for i, v in enumerate(ece):
         axes[2].text(x[i], v + 0.0012, f"{v:.4f}", ha="center", va="bottom", fontsize=7.3)
 
-    fig.suptitle("图1：三代模型范式对比——词面判别 vs. 长尾 Macro-F1 与概率校准（*RoBERTa 采用零截断滑窗池化）", fontsize=12, fontweight="bold", y=1.03)
+    fig.suptitle("三代模型范式对比——词面判别 vs. 长尾 Macro-F1 与概率校准（*RoBERTa 采用零截断滑窗池化）", fontsize=12, fontweight="bold", y=1.03)
     plt.tight_layout()
     fig.savefig(FIG_DIR / "fig1_paradigm_and_calibration_cn.png")
     plt.close(fig)
@@ -238,7 +238,7 @@ def make_fig4(test_data):
         ax.set_xlabel("训练集证候频次分层")
     axes[0].set_ylabel("经验覆盖率 (%)")
     axes[1].legend(frameon=False, fontsize=8, loc="lower right")
-    fig.suptitle("图4：官方盲测四档训练频次层条件共形覆盖率（α = 0.10）", fontsize=12, fontweight="bold", y=1.03)
+    fig.suptitle("官方盲测四档训练频次层条件共形覆盖率（α = 0.10）", fontsize=12, fontweight="bold", y=1.03)
     plt.tight_layout()
     fig.savefig(FIG_DIR / "fig4_stratum_coverage_heatmap_cn.png")
     plt.close(fig)
@@ -330,7 +330,7 @@ def make_fig6(test_data):
     axes[1].set_xlabel("Δ校准后 NLL（< 0 表示候选模型更优，95% CI）")
     axes[1].set_title("B. 主要终点二：Δ校准后 NLL")
 
-    fig.suptitle("图6：预注册三大比较族（F1/F2/F3）连通组配对 Bootstrap 与 Holm-Bonferroni 校正森林图（官方盲测 5,147 组）", fontsize=11.5, fontweight="bold", y=1.02)
+    fig.suptitle("预设三大比较族（F1/F2/F3）连通组配对 Bootstrap 与 Holm-Bonferroni 校正森林图（官方盲测 5,147 组）", fontsize=11.5, fontweight="bold", y=1.02)
     plt.tight_layout()
     fig.savefig(FIG_DIR / "fig6_preregistered_bootstrap_forest_cn.png")
     plt.close(fig)

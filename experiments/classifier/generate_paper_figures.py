@@ -343,7 +343,7 @@ def make_fig6(test_data):
     axes[1].set_xlabel("ΔCalibrated NLL (< 0 favors candidate, 95% CI)")
     axes[1].set_title("B. Co-Primary Endpoint 2: ΔCalibrated NLL")
 
-    fig.suptitle("Pre-Registered Paired Connected-Group Bootstrap Comparisons with Holm-Bonferroni Correction (Official Test, 5,147 Groups)", fontsize=11.5, fontweight="bold", y=1.02)
+    fig.suptitle("Prespecified Paired Connected-Group Bootstrap Comparisons with Holm-Bonferroni Correction (Official Test, 5,147 Groups)", fontsize=11.5, fontweight="bold", y=1.02)
     plt.tight_layout()
     fig.savefig(FIG_DIR / "fig6_preregistered_bootstrap_forest.png")
     plt.close(fig)

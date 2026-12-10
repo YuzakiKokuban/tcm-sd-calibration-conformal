@@ -221,6 +221,12 @@ def setup_document(margins_in=0.8):
 
 def build_en():
     md = (REPORTS / "MANUSCRIPT_FINAL_EN.md").read_text(encoding="utf-8")
+    supp_path = REPORTS / "SUPPLEMENTARY_MATERIAL_EN.md"
+    if supp_path.exists():
+        supp_md = supp_path.read_text(encoding="utf-8")
+        # Strip duplicate title line in supplementary
+        supp_body = "\n".join(ln for ln in supp_md.splitlines() if not ln.startswith("**Beyond Accuracy"))
+        md = md.strip() + "\n\n---\n\n" + supp_body.replace("# Supplementary Material", "## Supplementary Material", 1)
     doc = setup_document(0.8)
     render_markdown_to_doc(doc, md, font_name="Times New Roman", body_size=10.5, table_size=7.2)
 

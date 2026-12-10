@@ -63,7 +63,7 @@ def render_flowchart(lang="en"):
     ax.axis("off")
 
     if lang == "en":
-        main_title = "Pre-Registered, Leakage-Controlled Evaluation & Three-Tier Clinical Triage Architecture"
+        main_title = "Prespecified, Leakage-Controlled Evaluation & Conformal Review Architecture"
         # Row 1 (y=0.73..0.91)
         draw_box(
             ax, 0.02, 0.73, 0.28, 0.18,
@@ -111,11 +111,11 @@ def render_flowchart(lang="en"):
         # Row 3 (y=0.05..0.31)
         draw_box(
             ax, 0.02, 0.05, 0.62, 0.26,
-            "7. Three-Tier Selective Clinical Review & TCM Nursing Triage (Qwen3.5-4B/9B, α = 0.10)",
-            "• Tier 1 — High-Throughput Screening (THR): Mean 1.30–1.38 syndromes | ~72–76% singleton fast-track\n"
-            "• Tier 2 — Balanced Clinical Default (RAPS, rand): Mean 1.79 syndromes | Rare (1–20) cov. 56.6–59.8%\n"
-            "• Tier 3 — High-Sensitivity Safety Net (APS, rand): Mean 3.42–3.48 syndromes | Rare cov. 65.6–66.4%\n\n"
-            "Singleton (|C(x)| = 1) -> Streamlined workflow   |   Multi-syndrome (|C(x)| > 1) -> Clinician/nurse review",
+            "7. Conformal Prediction Sets & Selective Review Options (Qwen3.5-4B/9B, α = 0.10)",
+            "• THR (Compact Screening): Mean 1.30–1.38 syndromes | Rare (1–20) cov. 50.8–51.6%\n"
+            "• Randomized RAPS (Regularized): Mean 1.79 syndromes | Rare (1–20) cov. 56.6–59.8%\n"
+            "• Randomized APS (Broad Candidate List): Mean 3.42–3.48 syndromes | Rare cov. 65.6–66.4%\n\n"
+            "Marginal ~90% coverage masks rare-label undercoverage -> stratify & verify in clinical review",
             "#EAF6F6", "#1D6F72", title_fs=9.0, body_fs=7.6
         )
         draw_box(
@@ -126,7 +126,7 @@ def render_flowchart(lang="en"):
             "#F2F4F8", "#4A5568", title_fs=9.0, body_fs=7.6
         )
     else:
-        main_title = "预注册、严格防泄漏评测与三级中医临床分诊架构总览"
+        main_title = "预设分析方案、严格防泄漏评测与共形候选集复核架构总览"
         draw_box(
             ax, 0.02, 0.73, 0.28, 0.18,
             "1. 原始基准语料 (TCM-SD)",

@@ -23,10 +23,11 @@ reports/input_field_audit.md
 # Manuscripts, advisor briefs & submission bundles (kept local)
 reports/word/
 reports/pdf/
-reports/ijmi_submission/
+reports/ijmi_submission*/
 reports/figures_cn/
 reports/MANUSCRIPT_FINAL_*.md
 reports/MANUSCRIPT_DRAFT_*.md
+reports/SUPPLEMENTARY_MATERIAL_*.md
 reports/ADVISOR_PITCH_BRIEF_CN.md
 *.docx
 *.pdf
