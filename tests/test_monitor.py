@@ -91,7 +91,7 @@ class MonitorTests(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     monitor.open_tensorboard()
 
-    @unittest.skipUnless(os.name == 'nt', 'Windows launcher')
+    @unittest.skipUnless(os.name == 'nt' and (Path(__file__).resolve().parents[1] / '打开训练监控.cmd').exists(), 'Local Windows launcher not bundled')
     def test_double_click_entry_shows_menu_and_exits_without_shell_errors(self):
         script = Path(__file__).resolve().parents[1] / '打开训练监控.cmd'
         with tempfile.TemporaryDirectory(prefix='monitor menu ') as tmp:
@@ -102,7 +102,7 @@ class MonitorTests(unittest.TestCase):
         self.assertIn('[0] 退出', result.stdout)
         self.assertIn('请选择', result.stdout)
 
-    @unittest.skipUnless(os.name == 'nt', 'Windows launcher')
+    @unittest.skipUnless(os.name == 'nt' and (Path(__file__).resolve().parents[1] / '打开训练监控.cmd').exists(), 'Local Windows launcher not bundled')
     def test_menu_can_select_terminal_after_invalid_input(self):
         script = Path(__file__).resolve().parents[1] / '打开训练监控.cmd'
         result = subprocess.run(['cmd.exe', '/d', '/c', str(script), '--menu', '--once'], input='invalid\n2\n',
@@ -118,7 +118,7 @@ class MonitorTests(unittest.TestCase):
         with patch('builtins.input', return_value='1'):
             self.assertEqual(monitor.choose_monitor(), '1')
 
-    @unittest.skipUnless(os.name == 'nt', 'Windows launcher')
+    @unittest.skipUnless(os.name == 'nt' and (Path(__file__).resolve().parents[1] / '打开训练监控.cmd').exists(), 'Local Windows launcher not bundled')
     def test_launcher_works_from_another_working_directory(self):
         script = Path(__file__).resolve().parents[1] / '打开训练监控.cmd'
         with tempfile.TemporaryDirectory(prefix='monitor launch ') as tmp:
@@ -152,7 +152,10 @@ class MonitorTests(unittest.TestCase):
             self.assertEqual(picked['run'], 'qwen35-9b')
 
     def test_render_displays_dynamic_model_beijing_time_sliding_speed_wddm_alert_and_scoreboard(self):
-        from rich.console import Console
+        try:
+            from rich.console import Console
+        except ImportError:
+            self.skipTest('optional dependency rich not installed')
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             run_dir = root / 'qwen35-9b-auto8-detection3072-20261209'

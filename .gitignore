@@ -1,5 +1,5 @@
 # Raw clinical data & private splits (NEVER commit)
-data/
+/data/
 *.jsonl
 *test.json
 *train.json
@@ -24,6 +24,8 @@ reports/input_field_audit.md
 reports/word/
 reports/pdf/
 reports/ijmi_submission*/
+reports/SCI_review*/
+reports/reference_review/
 reports/figures_cn/
 reports/MANUSCRIPT_FINAL_*.md
 reports/MANUSCRIPT_DRAFT_*.md
@@ -33,7 +35,7 @@ reports/ADVISOR_PITCH_BRIEF_CN.md
 *.pdf
 
 # Model weights & binaries
-models/
+/models/
 checkpoints/
 *.pt
 *.pth
